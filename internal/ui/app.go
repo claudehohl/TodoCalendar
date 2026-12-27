@@ -40,6 +40,7 @@ type App struct {
 	weekB  *widget.Button
 	monthB *widget.Button
 	split  *container.Split
+	frame  *frame // nil on a phone
 
 	sync syncState
 	undo undoState
@@ -69,7 +70,6 @@ func New(fapp fyne.App, st store.Store, data *model.Data, fixedToday model.Day) 
 		// picking a day and needs little room.
 		a.split.SetOffset(0.2)
 	}
-	a.win.Resize(fyne.NewSize(1000, 820))
 
 	a.win.Canvas().SetOnTypedKey(func(e *fyne.KeyEvent) {
 		switch e.Name {
@@ -141,10 +141,14 @@ func (a *App) build(offset float64) {
 	a.refresh()
 }
 
-func (a *App) Run() { a.win.ShowAndRun() }
+func (a *App) Run() {
+	a.openWindow()
+	a.fapp.Run()
+}
 
 // quit writes what is pending before the program ends.
 func (a *App) quit() {
+	a.frame.closing()
 	if err := a.store.Close(); err != nil {
 		a.showError(fmt.Errorf("%s: %w", lang.T("error.save"), err))
 		return

@@ -136,8 +136,8 @@ The connection is not encrypted. The key only keeps other people out.
 
 The pairing is in `sync.json`, not in the preferences of Fyne. Fyne empties its
 file before it writes it. If Android stops the app at that moment, the content is
-lost. Only values that may get lost are in the preferences: the view, the divider
-and the language.
+lost. Only values that may get lost are in the preferences: the view, the divider,
+the place of the window and the language.
 
 ## Languages
 
@@ -161,7 +161,8 @@ Files: `internal/ui`
 
 | File | Content |
 |---|---|
-| `app.go` | the window and the actions |
+| `app.go` | the content of the window and the actions |
+| `window.go`, `window_desktop.go` | the place and the size of the window |
 | `calendar.go` | the week and the month |
 | `list.go` | the list of the day, marking and suggestions |
 | `dnd.go` | dragging |
@@ -202,6 +203,18 @@ row. If data arrives, `App.stale` is set, and the list is built after the drag.
   stops this and uses its own friction. The comments in `flick.go` explain how.
 - The standard dialogs of Fyne use the language of the system. Use `showError` and
   `showInfo`.
+- The app keeps the place of its window in the preference `window`, but not on a
+  phone. These are the rules:
+  - Fyne can set the position of a window, but it cannot tell it. Thus `frame`
+    reads the GLFW window from a private field of Fyne. `TestFrameFindsGLFW`
+    fails if a new version of Fyne changes this field.
+  - The place counts only after the window is at rest. The place directly after
+    the start is not a change. Without this rule, the window can move a little at
+    each start.
+  - If the screen of the window is not there any more, the window opens in the
+    middle of the main screen.
+- Fyne makes a window only on the main goroutine. A test that calls `NewWindow`
+  of the real driver waits for ever. Thus `TestMain` makes this window.
 
 ## Android
 

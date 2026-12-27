@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+<!-- TodoCalendar logo: a calendar sheet with a check mark -->
+<defs><linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8fe0"/><stop offset="1" stop-color="#1f5fa8"/></linearGradient></defs>
+<rect x="12" y="26" width="232" height="222" rx="46" fill="url(#blue)"/>
+<rect x="38" y="92" width="180" height="130" rx="22" fill="#fff"/>
+<g fill="#fff" stroke="#1f5fa8" stroke-width="6"><rect x="70" y="7" width="22" height="54" rx="11"/><rect x="164" y="7" width="22" height="54" rx="11"/></g>
+<path d="M82 156L114 188L176 124" fill="none" stroke="#2a6db3" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,6 @@
+[Details]
+Icon = "Icon.png"
+Name = "TodoCalendar"
+ID = "ch.todocalendar"
+Version = "1.0.0"
+Build = 2

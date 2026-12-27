@@ -1,0 +1,9 @@
+# The build scripts run on Linux: /bin/sh fails on CRLF line endings.
+*.sh        text eol=lf
+*.nix       text eol=lf
+*.desktop   text eol=lf
+*.go        text eol=lf
+*.json      text eol=lf
+go.mod      text eol=lf
+go.sum      text eol=lf
+*.md        text

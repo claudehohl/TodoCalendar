@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Fyne's own manifest (fyne.io/fyne/v2 cmd/fyne/internal/templates/data/
+  AndroidManifest.xml) plus REQUEST_INSTALL_PACKAGES, without which Android
+  refuses to let the app hand its update to the installer.
+
+  Fyne copies a custom manifest as it is, so tools/build-android.sh fills in
+  @VERSION@ and @BUILD@ from FyneApp.toml and puts the result beside main.go
+  for the one build. Fyne adds uses-sdk and the icon itself and refuses them here.
+-->
+<manifest
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	package="ch.todocalendar"
+	android:versionCode="@BUILD@"
+	android:versionName="@VERSION@">
+
+	<application android:label="TodoCalendar" android:debuggable="true">
+	<activity android:name="org.golang.app.GoNativeActivity"
+		android:label="TodoCalendar"
+		android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
+		android:exported="true"
+		android:theme="@android:style/Theme"
+		android:windowSoftInputMode="adjustResize">
+		<meta-data android:name="android.app.lib_name" android:value="TodoCalendar" />
+		<intent-filter>
+			<action android:name="android.intent.action.MAIN" />
+			<category android:name="android.intent.category.LAUNCHER" />
+		</intent-filter>
+	</activity>
+	</application>
+
+	<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

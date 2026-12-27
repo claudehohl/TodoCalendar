@@ -1,0 +1,21 @@
+# build output
+/bin/
+/dist/
+# Go's temporary build directory: /tmp is not executable on every machine
+/.gotmp/
+# sysroot and compiler for the Linux build (tools/build-linux.sh)
+/deps/
+*.exe
+# icon resource made from cmd/todocalendar/todocalendar.rc by tools/build-exe.sh
+*.syso
+# written by tools/build-android.sh for one build, from deploy/android/
+/cmd/todocalendar/AndroidManifest.xml
+# todos and the key of a pairing: never into the repository
+/data/
+/dev*
+todos.json
+sync.json
+*.json.lock
+# machine-specific settings and notes for Claude Code
+.claude/settings.local.json
+CLAUDE.local.md

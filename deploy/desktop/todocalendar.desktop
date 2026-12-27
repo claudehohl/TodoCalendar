@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TodoCalendar
+Name[de]=Todo-Kalender
+Comment=A todo list in a calendar that carries open todos along
+Comment[de]=Todos im Kalender, Offenes wandert mit
+Exec=todocalendar
+Icon=todocalendar
+Terminal=false
+Categories=Office;Calendar;

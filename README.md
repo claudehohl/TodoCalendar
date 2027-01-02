@@ -13,19 +13,10 @@ Phone and PC sync directly with each other, without an account or a cloud.
 
 ## Features
 
-- **Open todos come along** – what you did not do yesterday is on today's list,
-  with a note since when.
-- **Recurring todos** – daily, weekly, monthly or yearly. Every day that is due
-  is a todo of its own, so a missed day is not lost.
-- **Drag and drop** – onto a day, within the list, to tomorrow, or away.
-- **Sync without a cloud** – the phone talks to your PC over your own network.
-  Both work offline and merge later.
-- **Urgent is red** – one `!` in the title makes it red, two give it a red band.
-- **No duplicates** – while you type, the app shows what is already planned.
-- **Undo** – take back the last delete, edit or move.
-- **Your data is one JSON file** – easy to read and to back up.
-- **In your language** – English and German, and
-  [easy to translate](docs/translating.md).
+- **Open todos come along** – what you did not do yesterday is on today's list.
+- **Sync without a cloud** – phone and PC talk directly, and both work offline.
+- **Recurring todos** – daily, weekly, monthly or yearly.
+- **Drag and drop** – onto a day, within the list, or to tomorrow.
 
 ---
 

@@ -169,6 +169,7 @@ Files: `internal/ui`
 | `flick.go` | scrolling with a finger |
 | `juice.go` | the effects when you tick off a todo |
 | `dialogs.go` | the forms for a todo and a series |
+| `keyboard.go` | the keyboard of the phone |
 | `sync.go`, `syncconf.go` | the sync and its window |
 | `settings.go` | the language |
 | `update.go` | the button for an update |
@@ -201,6 +202,11 @@ row. If data arrives, `App.stale` is set, and the list is built after the drag.
   label.
 - On Android, Fyne continues a drag by itself after the finger lifts. `flick`
   stops this and uses its own friction. The comments in `flick.go` explain how.
+- On a phone, Fyne hides the keyboard when a finger touches a button. The window
+  then grows, and the button moves away before the finger lifts. `keepKeyboard`
+  hides the keyboard only after the tap.
+- A single-line entry gets the key "Done", and Android hides the keyboard after
+  it. An entry that must keep the keyboard is a `todoEntry`.
 - The standard dialogs of Fyne use the language of the system. Use `showError` and
   `showInfo`.
 - The app keeps the place of its window in the preference `window`, but not on a

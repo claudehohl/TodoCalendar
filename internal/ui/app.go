@@ -69,6 +69,7 @@ func New(fapp fyne.App, st store.Store, data *model.Data, fixedToday model.Day) 
 		// The phone is used for the day's list; the calendar is for
 		// picking a day and needs little room.
 		a.split.SetOffset(0.2)
+		keepKeyboard(a.win.Canvas())
 	}
 
 	a.win.Canvas().SetOnTypedKey(func(e *fyne.KeyEvent) {

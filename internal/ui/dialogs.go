@@ -26,6 +26,7 @@ func (a *App) edit(it model.Item) {
 	}
 	title := widget.NewEntry()
 	title.SetText(it.Title())
+	cursorToEnd(title)
 	var d *dialog.CustomDialog
 	save := func() {
 		if t := strings.TrimSpace(title.Text); t != "" && t != it.Todo.Title {
@@ -72,6 +73,7 @@ func (a *App) seriesDialog(s *model.Series, title string, start model.Day) {
 
 	titleE := widget.NewEntry()
 	titleE.SetText(title)
+	cursorToEnd(titleE)
 	startE := widget.NewEntry()
 	startE.SetText(lang.NumericDay(start))
 	untilE := widget.NewEntry()

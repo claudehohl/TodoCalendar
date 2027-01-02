@@ -27,7 +27,7 @@ type dayList struct {
 	sugg   *fyne.Container // what is already planned and matches the entry
 	header *widget.Label
 	hint   *widget.Label
-	entry  *widget.Entry
+	entry  *todoEntry
 	rows   *fyne.Container
 	scroll *container.Scroll
 	flick  *flick // phone only: drag scrolling that coasts on
@@ -82,7 +82,7 @@ func newDayList(a *App) *dayList {
 	l.hint = widget.NewLabel("")
 	l.hint.Importance = widget.LowImportance
 
-	l.entry = widget.NewEntry()
+	l.entry = newTodoEntry()
 	l.entry.SetPlaceHolder(lang.T("list.newTodo"))
 	l.entry.OnSubmitted = func(string) { l.add() }
 	l.entry.OnChanged = l.suggest
@@ -124,6 +124,7 @@ func (l *dayList) add() {
 		l.flick.halt()
 	}
 	l.scroll.ScrollToTop()
+	l.focusEntry() // for the next one, also after a tap on "+"
 }
 
 func (l *dayList) refresh() {

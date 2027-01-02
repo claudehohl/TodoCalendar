@@ -105,3 +105,11 @@ func TestFrameFindsGLFW(t *testing.T) {
 		t.Fatalf("no GLFW window in Fyne's %T", fyneWindow)
 	}
 }
+
+// keepKeyboard sets a field inside Fyne's canvas. The phone's canvas cannot
+// be made here, but it has the field from the same embedded type.
+func TestUnfocusHook(t *testing.T) {
+	if _, ok := unfocusHook(fyneWindow.Canvas()); !ok {
+		t.Fatalf("no OnUnfocus in Fyne's %T", fyneWindow.Canvas())
+	}
+}
